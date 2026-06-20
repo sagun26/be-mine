@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine? 💕</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Page 1: Main Page -->
+    <div class="container" id="page1">
+        <h1>Will You Be Mine? 💕</h1>
+        <p class="message">Choose carefully...</p>
+        <div class="buttons">
+            <button class="btn btn-no" id="noBtn" onclick="startNoPath()">No</button>
+            <button class="btn btn-yes" id="yes1" onmouseover="moveButtonAnywhere('yes1')" onclick="moveButtonAnywhere('yes1')">Yes</button>
+        </div>
+        <p class="message" id="msg1"></p>
+        <div class="timer-message" id="timerMsg" style="display:none;"></div>
+        <div class="countdown" id="countdown" style="display:none;"></div>
+    </div>
+
+    <!-- WHY NO TIMER? Questions Page 1 -->
+    <div class="container hidden" id="timerQ1">
+        <div class="question-number">Timer Ended - Question 1 of 5 😤</div>
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 20%; background: #ff9900;">20%</div>
+        </div>
+        <h1>Why Didn't You Click Yes? 😤</h1>
+        <p class="message">You were too slow! Tell me why...</p>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ1Radio', 'scared', 'I was scared', 'Scared? Of ME? Say YES! 💕')">
+            <input type="radio" id="timerQ1Radio1" name="timerQ1Radio" value="scared">
+            <label for="timerQ1Radio1">I was scared 😰</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ1Radio', 'thinking', 'I was thinking', 'Thinking too much! Just say YES! 💕')">
+            <input type="radio" id="timerQ1Radio2" name="timerQ1Radio" value="thinking">
+            <label for="timerQ1Radio2">I was thinking too much 🤔</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ1Radio', 'notready', 'I am not ready', 'Ready or not, love happens! Say YES! 💕')">
+            <input type="radio" id="timerQ1Radio3" name="timerQ1Radio" value="notready">
+            <label for="timerQ1Radio3">I am not ready yet 😓</label>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextTimerQuestion(2)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- WHY NO TIMER? Questions Page 2 -->
+    <div class="container hidden" id="timerQ2">
+        <div class="question-number">Timer Ended - Question 2 of 5 😤</div>
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 40%; background: #ff9900;">40%</div>
+        </div>
+        <h1>Are You Playing With Me? 😤</h1>
+        <p class="message">Taking so long to answer...</p>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ2Radio', 'yes', 'Yes, playing', 'Playing is cute but say YES! 💕')">
+            <input type="radio" id="timerQ2Radio1" name="timerQ2Radio" value="yes">
+            <label for="timerQ2Radio1">Yes, just playing 😊</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ2Radio', 'no', 'No, serious', 'Serious? Then say YES seriously! 💕')">
+            <input type="radio" id="timerQ2Radio2" name="timerQ2Radio" value="no">
+            <label for="timerQ2Radio2">No, I am serious 😐</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ2Radio', 'dontknow', 'I dont know', 'Dont know = You like me! Say YES! 💕')">
+            <input type="radio" id="timerQ2Radio3" name="timerQ2Radio" value="dontknow">
+            <label for="timerQ2Radio3">I dont know... 🤷</label>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextTimerQuestion(3)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- WHY NO TIMER? Questions Page 3 -->
+    <div class="container hidden" id="timerQ3">
+        <div class="question-number">Timer Ended - Question 3 of 5 😤</div>
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 60%; background: #ff9900;">60%</div>
+        </div>
+        <h1>Do You Not Like Me? 😢</h1>
+        <p class="message">That is why you are slow...</p>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ3Radio', 'yes', 'Yes, I dont like', 'Ouch! But try again! Maybe later! 💕')">
+            <input type="radio" id="timerQ3Radio1" name="timerQ3Radio" value="yes">
+            <label for="timerQ3Radio1">Yes, I dont like you 😞</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ3Radio', 'no', 'No, I like you', 'You like me? Then WHY NO YES! 😤💕')">
+            <input type="radio" id="timerQ3Radio2" name="timerQ3Radio" value="no">
+            <label for="timerQ3Radio2">No, I like you! 💕</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ3Radio', 'maybe', 'Maybe, I like', 'Maybe = You like! Say YES! 💕')">
+            <input type="radio" id="timerQ3Radio3" name="timerQ3Radio" value="maybe">
+            <label for="timerQ3Radio3">Maybe, I like you 🤔</label>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextTimerQuestion(4)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- WHY NO TIMER? Questions Page 4 -->
+    <div class="container hidden" id="timerQ4">
+        <div class="question-number">Timer Ended - Question 4 of 5 😤</div>
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 80%; background: #ff9900;">80%</div>
+        </div>
+        <h1>Will You Avoid Me? 🚫</h1>
+        <p class="message">After this, will you run?</p>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ4Radio', 'yes', 'Yes, I will avoid', 'Avoid me? No! Come back! Say YES! 💕')">
+            <input type="radio" id="timerQ4Radio1" name="timerQ4Radio" value="yes">
+            <label for="timerQ4Radio1">Yes, I might avoid 🚫</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ4Radio', 'no', 'No, never avoid', 'Never avoid! Then stay and say YES! 💕')">
+            <input type="radio" id="timerQ4Radio2" name="timerQ4Radio" value="no">
+            <label for="timerQ4Radio2">No, never avoid! 💕</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ4Radio', 'maybe', 'Maybe, I will see', 'See = You will stay! Say YES! 💕')">
+            <input type="radio" id="timerQ4Radio3" name="timerQ4Radio" value="maybe">
+            <label for="timerQ4Radio3">Maybe, I will see 🤷</label>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextTimerQuestion(5)">Next ➡️</button>
+        </div>
+    </div>
+
+    <!-- WHY NO TIMER? Questions Page 5 -->
+    <div class="container hidden" id="timerQ5">
+        <div class="question-number">Timer Ended - Question 5 of 5 😤</div>
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 100%; background: #ff9900;">100%</div>
+        </div>
+        <h1>Final Timer Question! 🎯</h1>
+        <p class="message">Will you say YES now?</p>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ5Radio', 'yes', 'Yes, I will say yes', 'YES NOW! Go back and click! 💕💕💕')">
+            <input type="radio" id="timerQ5Radio1" name="timerQ5Radio" value="yes">
+            <label for="timerQ5Radio1">Yes, I will say YES! 💕</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ5Radio', 'no', 'No, still no', 'Still no? Try again! Timer will start! 😤')">
+            <input type="radio" id="timerQ5Radio2" name="timerQ5Radio" value="no">
+            <label for="timerQ5Radio2">No, still no 😤</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('timerQ5Radio', 'maybe', 'Maybe later', 'Later = Now! Say YES! 💕')">
+            <input type="radio" id="timerQ5Radio3" name="timerQ5Radio" value="maybe">
+            <label for="timerQ5Radio3">Maybe later... 🤔</label>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="showTimerResponses()">Finish! Show Answers 💕</button>
+        </div>
+    </div>
+
+    <!-- Timer Responses Page -->
+    <div class="container hidden" id="timerResponses">
+        <h1>😤 Your Timer Reasons 💕</h1>
+        <div class="response-display" style="background: #fff0f5; padding: 20px; border-radius: 15px; margin: 20px 0; text-align: left;">
+            <h3 style="color: #ff9900; margin-bottom: 15px;">Why you didn't click Yes:</h3>
+            <div id="timerResponsesList"></div>
+        </div>
+        <p class="tease-text" style="color: #ff9900;">All these reasons are weak! Say YES now! 😤</p>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="goToMainPage()">Okay I Say YES! 💕</button>
+        </div>
+    </div>
+
+    <!-- YES PATH Question 1 -->
+    <div class="container hidden" id="yesQ1">
+        <div class="question-number">Question 1 of 5 💕</div>
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 20%;">20%</div>
+        </div>
+        <h1>Are You Sure? 💕</h1>
+        <p class="message">This is a lifetime decision!</p>
+        
+        <div class="radio-option" onclick="selectRadio('yes1Radio', 'yes', 'Yes, I am 100% sure!', 'I am sure! No doubts! 💕')">
+            <input type="radio" id="yes1Radio1" name="yes1Radio" value="yes">
+            <label for="yes1Radio1">Yes, I am 100% sure! 💯</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('yes1Radio', 'maybe', 'Maybe, but I want to try', 'Maybe is okay, let us try! 💕')">
+            <input type="radio" id="yes1Radio2" name="yes1Radio" value="maybe">
+            <label for="yes1Radio2">Maybe, but I want to try 🤔</label>
+        </div>
+        
+        <div class="radio-option" onclick="selectRadio('yes1Radio', 'no', 'No, I am not sure', 'Not sure = Say YES later! 😤')">
+            <input type="radio" id="yes1Radio3" name="yes1Radio" value="no">
+            <label for="yes1Radio3">No, I am not sure 😰</label>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextYesQuestion(2)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="yesQ2">
+        <div class="question-number">Question 2 of 5 💕</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 40%;">40%</div></div>
+        <h1>Real Life Problem! 😰</h1>
+        <p class="message">Can you handle my bad mood?</p>
+        <div class="radio-option" onclick="selectRadio('yes2Radio', 'yes', 'Yes, I will be patient', 'You are my hero! 💕')">
+            <input type="radio" id="yes2Radio1" name="yes2Radio" value="yes"><label for="yes2Radio1">Yes, I will be patient 😊</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes2Radio', 'fight', 'We might fight but love remains', 'Fights but still love! 💕')">
+            <input type="radio" id="yes2Radio2" name="yes2Radio" value="fight"><label for="yes2Radio2">We might fight but still love 💔❤️</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes2Radio', 'try', 'I will try my best', 'Trying = Success! 💪')">
+            <input type="radio" id="yes2Radio3" name="yes2Radio" value="try"><label for="yes2Radio3">I will try my best 💪</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextYesQuestion(3)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="yesQ3">
+        <div class="question-number">Question 3 of 5 💕</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 60%;">60%</div></div>
+        <h1>Will You Protect Me? 🛡️</h1>
+        <p class="message">From everyone who hurts me!</p>
+        <div class="radio-option" onclick="selectRadio('yes3Radio', 'always', 'Yes, always protect you', 'My protector! 🛡️💕')">
+            <input type="radio" id="yes3Radio1" name="yes3Radio" value="always"><label for="yes3Radio1">Yes, always! 🛡️</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes3Radio', 'maybe', 'Maybe, depends', 'Maybe is not enough! 😤')">
+            <input type="radio" id="yes3Radio2" name="yes3Radio" value="maybe"><label for="yes3Radio2">Maybe 🤔</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes3Radio', 'try', 'I will try to protect', 'Try means you will! 💕')">
+            <input type="radio" id="yes3Radio3" name="yes3Radio" value="try"><label for="yes3Radio3">I will try 💪</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextYesQuestion(4)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="yesQ4">
+        <div class="question-number">Question 4 of 5 💕</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 80%;">80%</div></div>
+        <h1>Can You Love Me Forever? ⏰</h1>
+        <p class="message">Until death separates us...</p>
+        <div class="radio-option" onclick="selectRadio('yes4Radio', 'forever', 'Yes, forever and always', 'Forever! Best! 💕💕💕')">
+            <input type="radio" id="yes4Radio1" name="yes4Radio" value="forever"><label for="yes4Radio1">Yes, forever! ♾️</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes4Radio', 'old', 'Until we are old', 'Old = Forever! 💕')">
+            <input type="radio" id="yes4Radio2" name="yes4Radio" value="old"><label for="yes4Radio2">Until we are old 👴👵</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes4Radio', 'dontknow', 'I dont know yet', 'Dont know = Say YES! 😤')">
+            <input type="radio" id="yes4Radio3" name="yes4Radio" value="dontknow"><label for="yes4Radio3">I dont know... 🤷</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextYesQuestion(5)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="yesQ5">
+        <div class="question-number">Question 5 of 5 💕</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 100%;">100%</div></div>
+        <h1>Final Question! 🎯</h1>
+        <p class="message">Do you love me more than yourself?</p>
+        <div class="radio-option" onclick="selectRadio('yes5Radio', 'more', 'Yes, more than myself', 'Best! I love you! 💕💕💕')">
+            <input type="radio" id="yes5Radio1" name="yes5Radio" value="more"><label for="yes5Radio1">Yes, more than me! 💕</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes5Radio', 'equal', 'Equal love is fine', 'Equal = Beautiful! 💕')">
+            <input type="radio" id="yes5Radio2" name="yes5Radio" value="equal"><label for="yes5Radio2">Equal love is fine ⚖️</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('yes5Radio', 'dontknow', 'I dont know', 'Still dont know? YES! 😤')">
+            <input type="radio" id="yes5Radio3" name="yes5Radio" value="dontknow"><label for="yes5Radio3">I dont know... 🤷</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="showYesResponses()">Finish! 💕</button>
+        </div>
+    </div>
+
+    <!-- YES Responses Page -->
+    <div class="container hidden" id="yesResponses">
+        <h1>🎉 Your YES Promises 💕</h1>
+        <div class="response-display" style="background: #f0f8ff; padding: 20px; border-radius: 15px; margin: 20px 0; text-align: left;">
+            <h3 style="color: #ff6b9d; margin-bottom: 15px;">Here's what you answered:</h3>
+            <div id="yesResponsesList"></div>
+        </div>
+        <p class="tease-text">You said all this... so FINAL YES! 😤</p>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="successPage()">FINAL YES! 💕💕💕</button>
+        </div>
+    </div>
+
+    <!-- NO PATH Question 1 -->
+    <div class="container hidden" id="noQ1">
+        <div class="question-number">No Path - Question 1 of 5 😤</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 20%; background: #ffcc00;">20%</div></div>
+        <h1>Why No? 😢</h1>
+        <p class="message">Tell me the real reason...</p>
+        <div class="radio-option" onclick="selectRadio('no1Radio', 'notready', 'Not ready for love', 'Love finds you! 💕')">
+            <input type="radio" id="no1Radio1" name="no1Radio" value="notready"><label for="no1Radio1">I am not ready 😰</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no1Radio', 'dontlike', 'I dont like you', 'Ouch! Maybe later! 💕')">
+            <input type="radio" id="no1Radio2" name="no1Radio" value="dontlike"><label for="no1Radio2">I dont like you 😞</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no1Radio', 'someone', 'I have someone else', 'They lucky but I better! 💕')">
+            <input type="radio" id="no1Radio3" name="no1Radio" value="someone"><label for="no1Radio3">I have someone else 😔</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextNoQuestion(2)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="noQ2">
+        <div class="question-number">No Path - Question 2 of 5 😤</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 40%; background: #ffcc00;">40%</div></div>
+        <h1>Giving Up Easily? 😤</h1>
+        <p class="message">Love is not that quick!</p>
+        <div class="radio-option" onclick="selectRadio('no2Radio', 'yes', 'Yes, giving up', 'Weak! Come back! 💕')">
+            <input type="radio" id="no2Radio1" name="no2Radio" value="yes"><label for="no2Radio1">Yes, giving up 💔</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no2Radio', 'thinking', 'Just thinking', 'Think and say YES! 💕')">
+            <input type="radio" id="no2Radio2" name="no2Radio" value="thinking"><label for="no2Radio2">Just thinking 🤔</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no2Radio', 'maybe', 'Maybe later', 'Maybe = Yes! 💕')">
+            <input type="radio" id="no2Radio3" name="no2Radio" value="maybe"><label for="no2Radio3">Maybe later... 🤷</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextNoQuestion(3)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="noQ3">
+        <div class="question-number">No Path - Question 3 of 5 😤</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 60%; background: #ffcc00;">60%</div></div>
+        <h1>What If I Beg? 😢</h1>
+        <p class="message">Will you say yes then?</p>
+        <div class="radio-option" onclick="selectRadio('no3Radio', 'yes', 'Yes, if you beg', 'Begging ON! Please! 💕')">
+            <input type="radio" id="no3Radio1" name="no3Radio" value="yes"><label for="no3Radio1">Yes, if you beg 😢</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no3Radio', 'no', 'No, still no', 'Stubborn! But I try! 💕')">
+            <input type="radio" id="no3Radio2" name="no3Radio" value="no"><label for="no3Radio2">No, still no 😤</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no3Radio', 'maybe', 'Maybe, I think', 'Think fast! 💕')">
+            <input type="radio" id="no3Radio3" name="no3Radio" value="maybe"><label for="no3Radio3">Maybe, I think 🤔</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextNoQuestion(4)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="noQ4">
+        <div class="question-number">No Path - Question 4 of 5 😤</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 80%; background: #ffcc00;">80%</div></div>
+        <h1>Will You Come Back? 🔄</h1>
+        <p class="message">Or is this forever?</p>
+        <div class="radio-option" onclick="selectRadio('no4Radio', 'yes', 'Yes, I come back', 'I wait! Come soon! 💕')">
+            <input type="radio" id="no4Radio1" name="no4Radio" value="yes"><label for="no4Radio1">Yes, I will come back 🔄</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no4Radio', 'no', 'No, never', 'Never is long... but I wait! 💕')">
+            <input type="radio" id="no4Radio2" name="no4Radio" value="no"><label for="no4Radio2">No, never 😞</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no4Radio', 'dontknow', 'I dont know', 'Dont know = You come! 💕')">
+            <input type="radio" id="no4Radio3" name="no4Radio" value="dontknow"><label for="no4Radio3">I dont know 🤷</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="nextNoQuestion(5)">Next ➡️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="noQ5">
+        <div class="question-number">No Path - Question 5 of 5 😤</div>
+        <div class="progress-container"><div class="progress-bar" style="width: 100%; background: #ffcc00;">100%</div></div>
+        <h1>Final No Question! 🎯</h1>
+        <p class="message">Will you at least try?</p>
+        <div class="radio-option" onclick="selectRadio('no5Radio', 'yes', 'Yes, I will try', 'Try = Start! Say YES! 💕')">
+            <input type="radio" id="no5Radio1" name="no5Radio" value="yes"><label for="no5Radio1">Yes, I will try 💪</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no5Radio', 'no', 'No, not trying', 'Not trying = No chance! 💕')">
+            <input type="radio" id="no5Radio2" name="no5Radio" value="no"><label for="no5Radio2">No, not trying 😤</label>
+        </div>
+        <div class="radio-option" onclick="selectRadio('no5Radio', 'maybe', 'Maybe, thinking', 'Think and say YES! 💕')">
+            <input type="radio" id="no5Radio3" name="no5Radio" value="maybe"><label for="no5Radio3">Maybe, thinking 🤔</label>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="showNoAndThinkAgain()">Finish & Think Again 💕</button>
+        </div>
+    </div>
+
+    <!-- Please Think Again Page -->
+    <div class="container hidden" id="thinkAgain">
+        <h1>😤 Please Think Again! 💕</h1>
+        <p class="message" style="color: #ff9900; font-size: 1.4em;">Your reasons are too weak! 😢</p>
+        <p class="message">Please say YES this time...</p>
+        <div class="buttons">
+            <button class="btn btn-no disabled" id="thinkNoBtn">No</button>
+            <button class="btn btn-yes" onclick="goToMainPage()">YES! 💕</button>
+        </div>
+    </div>
+
+    <!-- NO Responses Page -->
+    <div class="container hidden" id="noResponses">
+        <h1>😤 Your NO Reasons 💕</h1>
+        <div class="response-display" style="background: #f0f8ff; padding: 20px; border-radius: 15px; margin: 20px 0; text-align: left;">
+            <h3 style="color: #ff6b9d; margin-bottom: 15px;">Here's why you said no:</h3>
+            <div id="noResponsesList"></div>
+        </div>
+        <p class="tease-text">All these reasons are weak! Say YES! 😤</p>
+        <div class="buttons">
+            <button class="btn btn-no" onclick="goToMainPage()">Back</button>
+            <button class="btn btn-yes" onclick="goToMainPage()">Go Back & Say YES 💕</button>
+        </div>
+    </div>
+
+    <!-- Success Page -->
+    <div class="container hidden" id="success">
+        <h1>YAY! I LOVE YOU! 💕💕💕</h1>
+        <p class="message">Thank you for choosing me! 🎉</p>
+        <div class="response-display" style="background: #f0f8ff; padding: 20px; border-radius: 15px; margin: 20px 0; text-align: left;">
+            <h3 style="color: #ff6b9d; margin-bottom: 15px;">Remember your promises:</h3>
+            <div id="finalYesResponsesList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
